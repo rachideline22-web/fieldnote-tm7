@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fieldnote-tm7-offline-v2';
+const CACHE_NAME = 'fieldnote-mobile-v5-final';
 const ASSETS = [
   './',
   './index.html',

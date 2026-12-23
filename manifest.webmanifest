@@ -1,12 +1,12 @@
 {
   "name": "Fieldnote — 20-day TM7 meal journal",
   "short_name": "Fieldnote",
-  "description": "A private, offline-first TM7 meal plan and nutrition journal.",
+  "description": "A private offline-first 20-day animal-food meal and kitchen journal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6f1",
-  "theme_color": "#234941",
+  "theme_color": "#171716",
   "orientation": "portrait-primary",
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

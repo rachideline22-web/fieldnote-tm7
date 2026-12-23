@@ -1,81 +1,68 @@
-# Fieldnote — 20-day TM7 meal journal
+# Fieldnote — 20-day TM7 kitchen journal
 
-Fieldnote is a private, offline-first PWA that keeps the forest-green visual identity and adds two full recipes for each of 20 days, a date-driven calendar, a categorized shopping list and a local nutrition log.
+Fieldnote is a private, offline-first PWA for a 20-day, two-meals-a-day animal-food plan. Its phone interface is designed first: day switching, large cooking controls, a persistent bottom navigation, an ink-black / warm-white / orange visual system, illustrated meal and dessert cards, a thumb-friendly categorized market list, and visible Save. Journal information stays in the browser on each device unless you export a backup.
 
-## Recipe provenance and TM7 use
+## What is in the plan
 
-The 40 dishes in Fieldnote are **independent one-serving home adaptations**, with original instructions written for use alongside a Thermomix TM7. They are not Cookidoo Guided Cooking recipes and do not reproduce Cookidoo ingredient lists. Where an official Cookidoo page was found as an inspiration/reference, the card links to that page. The link is not a claim that the Fieldnote title, ingredients, portions, or steps are identical to Cookidoo’s. Cookidoo’s own ingredients and method may differ, and availability can vary by region or sign-in. Check the official page separately; for the pork-free Fieldnote plan, follow the ingredients shown in this app.
+- Fieldnote includes **40 one-serving main-meal adaptations**: lunch and dinner for each of 20 days. Each meal has an animal-food dessert and a separate optional fruit alternative, clearly marked non-carnivore.
+- Dairy appears in some listed mains and animal-food desserts; it is not required for every meal. Dairy tolerance and the definition of “carnivore” vary. Omit dairy if it does not suit you; edit recipes as needed.
+- Built-in main recipes use animal foods and contain no plant ingredients. Fruit alternatives are separate and never counted as animal food. Sundays are labeled by actual calendar date as flexible days; this is not an instruction to binge.
+- Salmon appears on program Days 3, 10 and 17.
+- Shopping has **Entire 20 days**, **This week**, and **Tomorrow** views, categorized ingredients, estimated quantities, checkboxes, and completion progress. It includes built-in mains and animal-food desserts; fruit alternatives are added only when enabled.
+- The journal includes meal and dessert check-offs, a water log, optional weight, notes, training/recovery notes, recipe edits, appearance and optional personal targets. Changes auto-save locally; the visible Save button confirms a manual save.
 
-The app uses original, self-contained plate illustrations so the recipe cards still look complete offline. They are illustrations, not photographs. Official recipe photographs, when available, remain on their Cookidoo pages.
+## TM7 and Cookidoo reference policy
 
-The built-in plan contains no pork, bacon, ham or pork-derived food. Salmon appears once in each seven-program-day block (Days 3, 10 and 17); smoked salmon is not used. There are exactly two recipes per program day—one lunch and one dinner. Every recipe serves one; use the editor to change amounts. Sunday is identified from the selected calendar date and gets a separate flexible-day treatment.
+Cookidoo links are **verified inspiration/reference pages**, not a claim that Fieldnote’s recipe title, ingredients, portion, nutrition, timing, or instructions are the official recipe. Fieldnote adaptations are original and are labeled TM7-adapted; they may use a pan or oven for texture or food-safety reasons, with the TM7 used for preparation steps where suitable. Confirm a reference page’s current model label and regional availability before relying on it. Cookidoo pages need internet; Fieldnote’s own plan is available offline.
+
+The linked references were checked against official Cookidoo pages, including [Simple steamed salmon](https://cookidoo.co.uk/recipes/recipe/en-GB/r150503), [Mediterranean Turkey Roulades](https://cookidoo.co.uk/recipes/recipe/en-GB/r86017), [Lamb stew](https://cookidoo.co.uk/recipes/recipe/en-GB/r131534), [Egg Custard](https://cookidoo.co.uk/recipes/recipe/en-GB/r84752), and [Thermomix compatibility guidance](https://cookidoo.co.uk/foundation/en-GB/thermomix-compatibility). The official Egg Custard page includes milk, honey and cornflour; Fieldnote’s separate egg-and-cream custard is not that Cookidoo recipe.
 
 ## Open on Mac
 
 1. Unzip the package and keep all files together.
-2. Double-click `run_local.command`. It starts a local server and opens Fieldnote at a `localhost` address. Leave the Terminal window open while using the app.
-3. If macOS blocks the script, Control-click it, choose **Open**, and confirm. The launcher needs Python 3. If `python3` is unavailable, install Python 3 or run `python3 -m http.server 8765 --bind 127.0.0.1` from this folder in Terminal.
-4. In Safari, use **File → Add to Dock** when available. In Chrome or another supported browser, use the browser’s install option if offered.
-5. Open Fieldnote while online once so the service worker caches the app. Then test it offline.
+2. Double-click `run_local.command`. It starts a local server and opens Fieldnote at a `localhost` address. Keep the Terminal window open while using the app.
+3. If macOS blocks the script, Control-click it, choose **Open**, and confirm. The launcher needs Python 3. If it is unavailable, open Terminal in the app folder and run `python3 -m http.server 8765 --bind 127.0.0.1`.
+4. Safari may offer **File → Add to Dock**; Chrome may offer an install option. Availability varies by browser and macOS version.
+5. Open Fieldnote once while online so its service worker can cache the interface. Then test offline. The local server must stay running for localhost access.
 
 ## Install on iPhone
 
-iPhone installation requires a secure **HTTPS** address. A ZIP, `file://` preview, or the Mac’s `localhost` address cannot install directly to iPhone.
+iPhone PWA installation requires a secure HTTPS address; a ZIP, `file://` preview, or the Mac’s localhost address cannot install directly to an iPhone.
 
-1. Serve the extracted static files together at an HTTPS address you control. Fieldnote has no server-side code or remote data service; hosting is only for the files and initial app delivery.
-2. Open the address in **Safari**, tap **Share → Add to Home Screen → Add**.
-3. Launch the Home Screen app once while online so it caches, then test with Airplane Mode.
+1. Publish the static files together at an HTTPS address you control. Fieldnote has no server-side code or account service; hosting only delivers the app files.
+2. Open the HTTPS address in Safari, tap **Share → Add to Home Screen → Add**.
+3. Launch the Home Screen app once while online so it can cache, then test offline.
 
 ## Install on Samsung Galaxy
 
-1. Serve the files from HTTPS and open the address in **Chrome**.
-2. Tap **Install app** if Chrome offers it. Otherwise use **⋮ → Add to Home screen** and confirm.
-3. Open the installed app once online to cache it; then test offline. Menu wording varies by Android/Chrome version.
+1. Publish the static files at HTTPS and open the address in Chrome.
+2. Tap **Install app** if offered. Otherwise use **⋮ → Add to Home screen** and confirm. Menu wording varies by Android/Chrome version.
+3. Launch it once while online so it can cache, then test offline.
 
-## Offline use and saved data
+## Reminders and notification limits
 
-- After the first successful load, a service worker caches the interface, recipe library, manifest and icons.
-- Meal checks, water, weight, notes, training/recovery notes, recipe edits, shopping checks, settings and targets are stored locally in that browser on that device. There is no login, sync, analytics, API or external image dependency.
-- The green **Save now** button writes and confirms the full local state. Changes also auto-save as you make them. A confirmation toast appears after manual saving.
-- Mac, iPhone and Samsung have separate local copies. Use **Settings → Export JSON** on one device and **Import JSON** on another to move a backup. Import replaces the destination copy.
-- Clearing browser site data can remove the local journal. Export a backup first.
-- Cookidoo inspiration links open official pages, but the exact Fieldnote adaptations are not those Cookidoo recipes. Check the linked page’s current device-compatibility label and regional availability yourself. Fieldnote’s own manual instructions and meal data remain available offline.
-- Reminder checks work only while the app is open. This bundle does not provide dependable background scheduling while closed.
+Fieldnote offers separately configurable lunch, dinner, hydration, shopping and optional weight reminders. They are checked while the page/app is open. A static offline PWA does **not** guarantee scheduled notifications while closed; iOS/Android browser permission, background execution and battery rules vary. A reminder may appear as a browser notification if the app is open and permission is granted, otherwise as an in-app message. The app does not claim dependable closed-app alerts. For reliable background reminders, use a platform calendar/reminder app or a properly hosted push-notification service.
 
-## What the app includes
+## Saving, backup and privacy
 
-- 20 dates, 40 distinct one-serving recipes, exactly lunch and dinner per day, estimated cooking time, gram/ml/egg quantities, multi-step TM7-oriented methods, calories and macros.
-- Beef, lamb, chicken, turkey, eggs, white fish, prawns and other seafood; dairy and vegetables/herbs; no pork. Salmon appears only once per seven program days.
-- Calendar cells with both meal names. Tapping any date opens its complete recipes immediately. Today’s view also previews both recipes for tomorrow.
-- Sunday treatment based on actual calendar dates, with a separate flexible-day visual and balanced suggestions. It is not framed as an invitation to binge.
-- Recipe editing, editable ingredients and quantities, recipe restoration, completed-recipe checks, daily nutrition estimates and optional editable personal targets.
-- A categorized shopping list with aggregated quantities, persistent large checkboxes and completion progress.
-- Weight entries, daily notes and training/recovery context; review of meal completion and weight trends without treating weight as the only success measure.
-- Light/dark modes, manual and automatic local saving, JSON import/export, responsive iPhone/Samsung/Mac layouts, install guidance, and an offline cache.
+- Changes auto-save locally, and the visible **Save** button confirms a manual save.
+- Meal edits, completion, dessert logs, water, weight, notes, training/recovery notes, shopping checks, reminders and preferences are saved in that browser on that device.
+- Data does not sync across devices. Use **Settings → Export JSON** and **Import JSON** to move a backup. Import replaces the destination device’s current Fieldnote data.
+- Clearing browser site data may remove the journal. Export a backup regularly.
+- Fieldnote has no sign-in, analytics, external images, or remote data service.
 
 ## Nutrition and safety
 
-This is a short personal food experiment, not a medically validated treatment. The plan is animal-forward but includes produce, legumes and grains for variety; it is not a strict carnivore diet. Nutrition figures are rough estimates, not targets. Actual values vary by ingredient, brand, portion and preparation.
+Nutrition numbers are approximate ingredient estimates, not targets or a complete daily-intake prescription. They vary by cut, brand, portion and preparation. Each main meal has both its main-meal macro estimate and separately listed dessert ingredients. Daily totals show only the two mains; they are not a complete daily intake prescription. Optional personal target fields remain blank unless entered. This app does not invent individualized calorie or macro needs, promise weight loss, or establish that a carnivore diet is safe or effective.
 
-No calorie, protein or macro target is invented for you. Optional measurements and target fields are blank unless you enter them. Individual needs depend on personal context and health; ask a qualified clinician or registered dietitian to individualize them, especially before major dietary changes or if you have a medical condition or use medication. The app does not prescribe a calorie deficit or promise weight loss. Do not restrict fluids, force extra fat or push through symptoms; follow clinician advice.
+A strict carnivore pattern excludes plant foods and can be nutritionally restrictive; evidence for long-term safety and claimed benefits is limited. Dairy may not suit everyone. Discuss major dietary changes with a qualified clinician or registered dietitian, especially if you have a medical condition, take medication, are pregnant, or have a history that could make dietary restriction risky. Do not restrict fluids, force extra fat, or push through symptoms. Follow your clinician’s guidance. Handle raw meat and seafood safely; use a food thermometer and current local food-safety guidance.
 
-Check food safety as you cook, particularly with poultry and seafood. Use a food thermometer and follow current local guidance for safe internal temperatures.
+## Files
 
-## Official Cookidoo references checked during preparation
-
-- [Thermomix compatibility guidance](https://cookidoo.thermomix.com/foundation/en-US/thermomix-compatibility)
-- [Simple steamed salmon](https://cookidoo.co.uk/recipes/recipe/en-GB/r150503) — page displays TM7 compatibility, 30 minutes and 6 portions.
-- [Mediterranean Turkey Roulades](https://cookidoo.co.uk/recipes/recipe/en-GB/r86017) — page displays TM7 compatibility, 45 minutes and 4 portions.
-- [Lamb stew](https://cookidoo.co.uk/recipes/recipe/en-GB/r131534) — page displays TM7 compatibility, 50 minutes and 6 portions.
-
-Cookidoo-compatible labels can change and regional pages can differ; the app does not rely on those online pages for offline operation.
-
-## Package files
-
-- `index.html` — app shell and navigation
-- `app.css` — original visual identity, larger text and responsive styles
-- `recipes.js` — 40 recipes, nutritional reference values, categories and Cookidoo links
-- `app.js` — views, editing, totals, storage and interactions
-- `service-worker.js` — offline cache
-- `manifest.webmanifest`, `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` — PWA metadata and icons
+- `index.html` — app shell, dialogs and navigation
+- `app.css` — Fieldnote visual system, responsive layouts and accessible focus states
+- `recipes.js` — meal plan, ingredient data, dessert alternatives and Cookidoo reference mapping
+- `app.js` — views, edits, shopping aggregation, persistence, backup and reminders
+- `service-worker.js` — offline cache (versioned for this release)
+- `manifest.webmanifest` and icon assets — PWA metadata
 - `run_local.command` — Mac localhost launcher
